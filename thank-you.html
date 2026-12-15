@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thank you | Texas Rainbow News</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#5b2a86">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css?v=202612141754">
+  </head>
+<body>
+  <header class="nameplate">
+    <div class="wrap">
+      <div class="ears"><span>Grand Assembly of Texas, International Order of the Rainbow for Girls</span><span id="edition-date"></span></div>
+      <p class="title"><a href="/">Texas Rainbow News</a></p>
+      <div class="dateline"><span>Subscriptions</span><span>$8 a year</span><span>Delivered by email</span><span><a id="main-site-link" href="https://www.txiorg.org/">txiorg.org</a></span></div>
+      <div class="rainbow" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="slip">
+        <p class="kicker">Payment received</p>
+        <h1>Thank you for your payment</h1>
+        <p class="summary">Zeffy has your payment. Within about 15 minutes we'll match it to your TRN confirmation number, start the subscriptions, and email your receipt to the address you signed up with. You don't need to do anything else.</p>
+        <p class="summary">Didn't get a receipt within the hour? Email <a href="mailto:jsfaith1@aol.com?subject=TRN%20Update%20or%20Question">jsfaith1@aol.com</a> with your confirmation number.</p>
+        <p class="next" style="font-weight:700" id="next" aria-live="polite">Taking you to txiorg.org in <span id="secs">15</span> seconds.</p>
+        <div class="panel-actions">
+          <a class="btn" href="https://www.txiorg.org/">Go to txiorg.org now</a>
+          <button type="button" class="btn secondary" id="stay">Stay on this page</button>
+        </div>
+      </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Grand Assembly of Texas, International Order of the Rainbow for Girls</p>
+      <p>Email changes and questions: <a href="mailto:jsfaith1@aol.com?subject=TRN%20Update%20or%20Question">jsfaith1@aol.com</a></p>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("edition-date").textContent =
+      new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  </script>
+  <script>
+    (function () {
+      var left = 15, el = document.getElementById("secs"), next = document.getElementById("next");
+      var timer = setInterval(function () {
+        left -= 1;
+        if (left <= 0) { clearInterval(timer); window.location.href = "https://www.txiorg.org/"; return; }
+        el.textContent = left;
+      }, 1000);
+      document.getElementById("stay").addEventListener("click", function () {
+        clearInterval(timer);
+        next.textContent = "You can stay here as long as you like.";
+        this.hidden = true;
+      });
+    })();
+  </script>
+</body>
+</html>
